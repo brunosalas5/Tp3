@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulación Monte Carlo - Proceso matutino de preparar a Luna para el jardín">
+    <title>TP3 — Simulación Monte Carlo: Levantarse</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="header-title">
+        <span class="icon">🌅</span>
+        <div>
+            <h1>Simulación Monte Carlo — Levantarse</h1>
+            <span class="subtitle">TP3 · Simulación · UTN</span>
+        </div>
+    </div>
+    <span class="header-badge">Método de Monte Carlo</span>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="main-container">
+
+    <!-- PARAMETERS PANEL -->
+    <section class="params-panel">
+        <div class="params-header" id="params-header">
+            <h2>⚙️ Parámetros de Simulación</h2>
+            <span class="params-toggle" id="params-toggle">▼</span>
+        </div>
+        <div class="params-body" id="params-body">
+            <div class="params-grid">
+
+                <!-- General -->
+                <div class="param-group">
+                    <div class="param-group-title">General</div>
+                    <div class="param-row">
+                        <label for="param-n">N (días a simular)</label>
+                        <input type="number" id="param-n" value="100000" min="1">
+                    </div>
+                    <div class="param-row">
+                        <label for="param-fila-inicio">Fila inicio (i)</label>
+                        <input type="number" id="param-fila-inicio" value="1" min="1">
+                    </div>
+                    <div class="param-row">
+                        <label for="param-umbral-tarde">Umbral tarde (min)</label>
+                        <input type="number" id="param-umbral-tarde" value="45" step="1">
+                    </div>
+                </div>
+
+                <!-- Estrategias -->
+                <div class="param-group">
+                    <div class="param-group-title">Estrategias de Despertar</div>
+                    <div class="param-row">
+                        <label for="param-prob-suave">P(Suave)</label>
+                        <input type="number" id="param-prob-suave" value="0.30" step="0.01" min="0" max="1">
+                    </div>
+                    <div class="param-row">
+                        <label for="param-prob-insistente">P(Insistente)</label>
+                        <input type="number" id="param-prob-insistente" value="0.50" step="0.01" min="0" max="1">
+                    </div>
+                    <div class="param-row">
+                        <label for="param-tb-suave">T. Base Suave (min)</label>
+                        <input type="number" id="param-tb-suave" value="10" step="0.5" min="0">
+                    </div>
+                    <div class="param-row">
+                        <label for="param-tb-insistente">T. Base Insistente (min)</label>
+                        <input type="number" id="param-tb-insistente" value="7" step="0.5" min="0">
+                    </div>
+                    <div class="param-row">
+                        <label for="param-tb-luz">T. Base Luz (min)</label>
+                        <input type="number" id="param-tb-luz" value="5" step="0.5" min="0">
+                    </div>
+                </div>
+
+                <!-- Pausa -->
+                <div class="param-group">
+                    <div class="param-group-title">Pausa Intermedia</div>
+                    <div class="param-row">
+                        <label for="param-prob-pausa">P(Pausa)</label>
+                        <input type="number" id="param-prob-pausa" value="0.70" step="0.01" min="0" max="1">
+                    </div>
+                    <div class="param-row">
+                        <label for="param-pausa-min">Mínimo (min)</label>
+                        <input type="number" id="param-pausa-min" value="5" step="0.5" min="0">
+                    </div>
+                    <div class="param-row">
+                        <label for="param-pausa-max">Máximo (min)</label>
+                        <input type="number" id="param-pausa-max" value="7" step="0.5" min="0">
+                    </div>
+                </div>
+
+                <!-- Reacción -->
+                <div class="param-group">
+                    <div class="param-group-title">Reacción Demorada</div>
+                    <div class="param-row">
+                        <label for="param-prob-reaccion">P(Reacción dem.)</label>
+                        <input type="number" id="param-prob-reaccion" value="0.35" step="0.01" min="0" max="1">
+                    </div>
+                    <div class="param-row">
+                        <label for="param-factor-inc">Factor incremento</label>
+                        <input type="number" id="param-factor-inc" value="1.75" step="0.05" min="1">
+                    </div>
+                </div>
+
+                <!-- Rutinas -->
+                <div class="param-group">
+                    <div class="param-group-title">Rutinas (Vestir, Desayunar, Higiene)</div>
+                    <div class="param-row">
+                        <label for="param-rutina-min">Mínimo (min)</label>
+                        <input type="number" id="param-rutina-min" value="5" step="0.5" min="0">
+                    </div>
+                    <div class="param-row">
+                        <label for="param-rutina-max">Máximo (min)</label>
+                        <input type="number" id="param-rutina-max" value="10" step="0.5" min="0">
+                    </div>
+                </div>
+
+                <!-- Demora Extra -->
+                <div class="param-group">
+                    <div class="param-group-title">Demora Extra (Imprevisto)</div>
+                    <div class="param-row">
+                        <label for="param-prob-extra">P(Demora extra)</label>
+                        <input type="number" id="param-prob-extra" value="0.25" step="0.01" min="0" max="1">
+                    </div>
+                    <div class="param-row">
+                        <label for="param-media-extra">Media exponencial (min)</label>
+                        <input type="number" id="param-media-extra" value="8" step="0.5" min="0">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTION BAR -->
+    <div class="action-bar">
+        <button class="btn-simular" id="btn-simular">▶ Ejecutar Simulación</button>
+        <div class="spinner" id="spinner"></div>
+        <span class="status-text" id="status-text">Configurá los parámetros y presioná Ejecutar</span>
+    </div>
+
+    <!-- METRICS -->
+    <div class="metrics-grid" id="metrics-grid"></div>
+
+    <!-- RESULTS TABLE -->
+    <section class="table-wrapper" id="table-wrapper">
+        <div class="table-header">
+            <h2>📊 Vector de Estado</h2>
+            <span class="table-info" id="table-info"></span>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+            <div class="icon">📋</div>
+            <h3>Sin resultados aún</h3>
+            <p>Ejecutá la simulación para ver el vector de estado con las filas seleccionadas y los acumuladores.</p>
+        </div>
+
+        <div class="table-scroll">
+            <table class="results-table">
+                <thead id="table-head"></thead>
+                <tbody id="table-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
